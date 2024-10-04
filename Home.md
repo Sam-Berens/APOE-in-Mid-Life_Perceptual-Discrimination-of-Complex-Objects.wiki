@@ -11,7 +11,7 @@ Within all analysis scripts, specific statistical models are identified by a str
 
 - “[type]” indicates whether a model is estimated via frequentist means ([type]=”freq”, sometimes abbreviated to “f”) or via Bayesian methods ([type]=”bayes”, sometimes abbreviated to “b”);
 - “[number]” refers to the model number and indicates the overall structure of fixed- and random-effects predators in the model (see section 2);
-- “[coding]” indicates how genotype information about different participants is encoded within the models fixed-effects predators (i.e., either as E4 ‘carrier status’, or E4 ‘haplotype’, see section 3);
+- “[coding]” indicates how genotype information about different participants is encoded within the model's fixed-effects predators (i.e., either as E4 ‘carrier status’, or E4 ‘haplotype’, see section 3);
 
 # 1: Model type
 
@@ -25,7 +25,7 @@ Bayesian models and inferential statistics are estimated via the BRMS package in
 
 # 2: Model number
 
-All analysis may be are identified by one of two model numbers: “05” and “06”. Models identified by these numbers may involve different outcome (dependent) variables, yet models with the same number will all have the same fixed- and random-effects predators (independent variables):
+All analyses may be identified by one of two model numbers: “05” and “06”. Models identified by these numbers may involve different outcome (dependent) variables, yet models with the same number will all have the same fixed- and random-effects predators (independent variables):
 
 - “05”: y ~ 1 + (hAmbi * zAge * E4) + (1 | PpantId)
 - “06”: y ~  1 + (hAmbi * zAge * E4 * Female) + (1 | PpantId)
@@ -36,15 +36,15 @@ Where:
 - “1” represents the intercept term;
 - “hAmbi” is a binary predictor indicating whether an observation relates to the high ambiguity condition (hAmbi =1) or not (hAmbi=0);
 - “zAge” is a mean-centred predictor encoding the age category of different participants;
-- “E4” is either a binary, linear, of multinomial (categorical) predictor encoding E4 genotype information about different participants (see section 3).
+- “E4” is either a binary, linear, or multinomial (categorical) predictor encoding E4 genotype information about different participants (see section 3).
 - “PpantId” is a multinomial (categorical) predictor denoting the identity of each participant;
 
 # 3: Model coding
 
-All statistical models within this repository include predictor variables encoding the APOE genotype of participants. However, this information is encoded in different ways across different models. The model coding identifier indicates how this genetic information is represented in the model. Specifically, the model coding identifier can take on thee different values indicating the following:
+All statistical models within this repository include predictor variables encoding the APOE genotype of participants. However, this information is encoded in different ways across different models. The model coding identifier indicates how this genetic information is represented in the model. Specifically, the model coding identifier can take on three different values indicating the following:
 
-- “c” (for ‘carrier’) refers to models that denotes whether participants have either zero, or at least one APOE e4 allele. As such, the “E4” predictor within these models is a binary variable;
-- “l” (for ‘linear’) refers to models that encode APOE e4 genotype in a linear, dose-dependent manner reflecting the number of e4 allele carried by each participant;
+- “c” (for ‘carrier’) refers to models that denote whether participants have either zero, or at least one APOE e4 allele. As such, the “E4” predictor within these models is a binary variable;
+- “l” (for ‘linear’) refers to models that encode APOE e4 genotype in a linear, dose-dependent manner reflecting the number of e4 alleles carried by each participant;
 - “f” (for ‘factorial’) refers to models that encode all APOE genotypes in the sample (”E3/E3”, “E3/E4”, “E4/E4”) as separate categories via two dummy-coded predictors;
 
 # 4: Index of files and directories
